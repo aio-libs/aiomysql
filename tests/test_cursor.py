@@ -61,6 +61,25 @@ async def test_description(connection_creator):
 
 
 @pytest.mark.run_loop
+async def test_execute_with_sequence_param(connection_creator):
+    # the usual way to build an IN (...) clause with the format paramstyle
+    conn = await connection_creator()
+    await _prepare(conn)
+    cur = await conn.cursor()
+
+    for ids in ((1, 3), [1, 3], {1, 3}, frozenset([1, 3])):
+        await cur.execute("SELECT id FROM tbl WHERE id IN %s ORDER BY id",
+                          (ids,))
+        assert await cur.fetchall() == ((1,), (3,))
+
+    await cur.execute("SELECT name FROM tbl WHERE name IN %(names)s",
+                      {"names": ["b", "x'y"]})
+    assert await cur.fetchall() == (("b",),)
+
+    assert cur.mogrify("SELECT %s", ((1, "a"),)) == "SELECT (1,'a')"
+
+
+@pytest.mark.run_loop
 async def test_cursor_properties(connection_creator):
     conn = await connection_creator()
     cur = await conn.cursor()

@@ -1,6 +1,11 @@
 Changes
 -------
 
+next (unreleased)
+^^^^^^^^^^^^^^^^^
+
+* Fix sequence query parameters (tuple, list, set, frozenset) raising TypeError with PyMySQL >= 1.2.4 #1104
+
 0.3.2 (2025-10-21)
 ^^^^^^^^^^^^^^^^^^
 

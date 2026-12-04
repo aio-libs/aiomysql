@@ -114,6 +114,23 @@ async def test_escape_string(connection_creator):
 
 
 @pytest.mark.run_loop
+async def test_escape_sequence(connection_creator):
+    con = await connection_creator()
+    cur = await con.cursor()
+
+    assert con.escape((1, "foo'bar", None)) == "(1,'foo\\'bar',NULL)"
+    assert con.escape([1, 2]) == "(1,2)"
+    assert con.escape({"foo'bar"}) == "('foo\\'bar')"
+    assert con.escape(frozenset([3])) == "(3)"
+    assert con.escape(((1, 2), [3])) == "((1,2),(3))"
+    assert con.escape(()) == "()"
+
+    # each item follows sql_mode
+    await cur.execute("SET sql_mode='NO_BACKSLASH_ESCAPES'")
+    assert con.escape(("foo'bar", "x\\y")) == "('foo''bar','x\\y')"
+
+
+@pytest.mark.run_loop
 async def test_sql_mode_param(connection_creator):
     con = await connection_creator(sql_mode='NO_BACKSLASH_ESCAPES')
     assert con.escape("foo'bar") == "'foo''bar'"
