@@ -1,6 +1,11 @@
 Changes
 -------
 
+next (unreleased)
+^^^^^^^^^^^^^^^^^
+
+* Use https://aiomysql.aio-libs.org as the canonical documentation URL in the package metadata, README and docs #1107
+
 0.3.2 (2025-10-21)
 ^^^^^^^^^^^^^^^^^^
 

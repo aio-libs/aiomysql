@@ -4,6 +4,8 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 
+import os
+
 from aiomysql import __version__
 
 # -- Project information -----------------------------------------------------
@@ -42,5 +44,10 @@ highlight_language = 'python3'
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'furo'
+
+# Read the Docs sets this to the project's canonical URL
+# (https://aiomysql.aio-libs.org/...), so every page gets a
+# <link rel="canonical"> pointing at the aio-libs.org subdomain.
+html_baseurl = os.environ.get('READTHEDOCS_CANONICAL_URL', '')
 
 htmlhelp_basename = 'aiomysqldoc'
