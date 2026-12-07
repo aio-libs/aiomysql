@@ -68,7 +68,7 @@ jobs:
       wheel-artifact-name: ${{ steps.artifact-name.outputs.wheel }}
     steps:
     - name: Switch to using Python 3.15 by default
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: >-
           3.15
@@ -207,7 +207,7 @@ jobs:
 
     steps:
     - name: Switch to using Python v3.15
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: >-
           3.15
@@ -303,7 +303,7 @@ jobs:
 
     steps:
     - name: Switch to using Python 3.15 by default
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: >-
           3.15
@@ -413,7 +413,7 @@ jobs:
     steps:
     - name: Setup Python ${{ matrix.py }}
       id: python-install
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: ${{ matrix.py }}
 
