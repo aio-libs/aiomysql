@@ -562,7 +562,7 @@ jobs:
 
     - name: Upload test results to Codecov
       if: ${{ !cancelled() }}
-      uses: codecov/test-results-action@47f89e9acb64b76debcd5ea40642d25a4adced9f # v1.1.1
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
         files: ./junit.xml
         flags: >-
@@ -573,6 +573,7 @@ jobs:
           DB-${{ join(matrix.db, '-') }},
           ${{ matrix.os }}_${{ matrix.py }}_${{ join(matrix.db, '-') }}
         fail_ci_if_error: true
+        report_type: test_results
 
   check:  # This job does nothing and is only used for the branch protection
     if: always()
