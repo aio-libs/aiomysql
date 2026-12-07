@@ -8,6 +8,8 @@ next (unreleased)
 
 * Use https://aiomysql.aio-libs.org as the canonical documentation URL in the package metadata, README and docs #1107
 
+* Handle OSError on Python 3.13+ when the system user has no OS user entry #1078
+
 0.3.2 (2025-10-21)
 ^^^^^^^^^^^^^^^^^^
 
