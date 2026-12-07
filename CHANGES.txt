@@ -1,6 +1,13 @@
 Changes
 -------
 
+next (unreleased)
+^^^^^^^^^^^^^^^^^
+
+* Drop support for Python 3.9 and 3.10, replaced by 3.14 and 3.15 #1100
+
+* Use https://aiomysql.aio-libs.org as the canonical documentation URL in the package metadata, README and docs #1107
+
 0.3.2 (2025-10-21)
 ^^^^^^^^^^^^^^^^^^
 
