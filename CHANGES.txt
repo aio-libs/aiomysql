@@ -4,6 +4,10 @@ Changes
 next (unreleased)
 ^^^^^^^^^^^^^^^^^
 
+* Drop support for Python 3.9 and 3.10, replaced by 3.14 and 3.15 #1100
+
+* Use https://aiomysql.aio-libs.org as the canonical documentation URL in the package metadata, README and docs #1107
+
 * Fix sequence query parameters (tuple, list, set, frozenset) raising TypeError with PyMySQL >= 1.2.4 #1104
 
 0.3.2 (2025-10-21)
