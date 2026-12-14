@@ -416,6 +416,13 @@ class Connection:
             return "'" + self.escape_string(obj) + "'"
         if isinstance(obj, bytes):
             return escape_bytes_prefixed(obj)
+        # Expand sequences here so that each item goes through the escaping
+        # above, which honors NO_BACKSLASH_ESCAPES. PyMySQL >= 1.2.4 no longer
+        # escapes sequences in escape_item() (GHSA-m75w-33c4-7v8q).
+        # Don't use isinstance: it would also catch subclasses such as
+        # time.struct_time.
+        if type(obj) in (tuple, list, set, frozenset):
+            return "(" + ",".join([self.escape(item) for item in obj]) + ")"
         return escape_item(obj, self._charset)
 
     def literal(self, obj):
