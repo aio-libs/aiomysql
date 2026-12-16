@@ -142,6 +142,9 @@ Documentation
 
 We encourage documentation improvements.
 
+The documentation dependencies are declared in the ``docs`` dependency
+group in ``pyproject.toml`` and managed by ``uv``.
+
 Please before making a Pull Request about documentation changes run:
 
 .. code-block:: sh
