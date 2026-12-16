@@ -21,6 +21,7 @@ formats:
 
 python:
   install:
-  - requirements: requirements-docs.txt
-  - method: pip
-    path: .
+  - method: uv
+    command: sync
+    groups:
+    - docs

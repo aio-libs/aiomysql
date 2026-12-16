@@ -47,14 +47,9 @@ stop_mysql:
 # TODO: this depends on aiomysql being installed, e.g. in a venv.
 # TODO: maybe this can be solved better.
 doc:
-	@echo "----------------------------------------------------------------"
-	@echo "Doc builds require installing the aiomysql package in the"
-	@echo "environment. Make sure you've installed your current dev version"
-	@echo "into your environment, e.g. using venv, then run this command in"
-	@echo "the virtual environment."
-	@echo "----------------------------------------------------------------"
+	@echo "Building documentation with uv..."
 	git fetch --tags --all
-	make -C docs html
+	uv run --group docs make -C docs html
 	@echo "open file://`pwd`/docs/_build/html/index.html"
 
 .PHONY: all flake test vtest cov clean doc
