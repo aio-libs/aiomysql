@@ -1,8 +1,12 @@
 Changes
 -------
 
-Unreleased
-^^^^^^^^^^
+next (unreleased)
+^^^^^^^^^^^^^^^^^
+
+* Drop support for Python 3.9 and 3.10, replaced by 3.14 and 3.15 #1100
+
+* Use https://aiomysql.aio-libs.org as the canonical documentation URL in the package metadata, README and docs #1107
 
 * Add ``binary_prefix`` connection option (default ``True``, unchanged) to allow sending ``bytes`` parameters without the ``_binary`` prefix, e.g. for MySQL 8 JSON columns #970
 
