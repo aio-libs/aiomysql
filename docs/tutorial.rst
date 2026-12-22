@@ -27,12 +27,10 @@ Lets start from basic example::
     import asyncio
     import aiomysql
 
-    loop = asyncio.get_event_loop()
 
     async def test_example():
         conn = await aiomysql.connect(host='127.0.0.1', port=3306,
-                                           user='root', password='', db='mysql',
-                                           loop=loop)
+                                           user='root', password='', db='mysql')
 
         cur = await conn.cursor()
         await cur.execute("SELECT Host,User FROM user")
@@ -42,7 +40,7 @@ Lets start from basic example::
         await cur.close()
         conn.close()
 
-    loop.run_until_complete(test_example())
+    asyncio.run(test_example())
 
 
 Connection is established by invoking the :func:`connect()` coroutine,
@@ -86,10 +84,10 @@ Let's take basic example of :meth:`Cursor.execute` method::
    import aiomysql
 
 
-   async def test_example_execute(loop):
+   async def test_example_execute():
        conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='test_pymysql', loop=loop)
+                                          db='test_pymysql')
 
        cur = await conn.cursor()
        async with conn.cursor() as cur:
@@ -108,9 +106,7 @@ Let's take basic example of :meth:`Cursor.execute` method::
 
        conn.close()
 
-
-   loop = asyncio.get_event_loop()
-   loop.run_until_complete(test_example_execute(loop))
+   asyncio.run(test_example_execute())
    
 Please note that you need to manually call :func:`commit()` bound to your :class:`Connection` object, because by default it's set to ``False`` or in :meth:`aiomysql.connect()` you can transfer addition keyword argument ``autocommit=True``.
 
@@ -120,10 +116,10 @@ Example with ``autocommit=True``::
    import aiomysql
 
 
-   async def test_example_execute(loop):
+   async def test_example_execute():
        conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='test_pymysql', loop=loop,
+                                          db='test_pymysql',
                                           autocommit=True)
 
        cur = await conn.cursor()
@@ -141,6 +137,4 @@ Example with ``autocommit=True``::
 
        conn.close()
 
-
-   loop = asyncio.get_event_loop()
-   loop.run_until_complete(test_example_execute(loop))
+   asyncio.run(test_example_execute())

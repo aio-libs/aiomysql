@@ -24,12 +24,11 @@ Cursor
         import asyncio
         import aiomysql
 
-        loop = asyncio.get_event_loop()
 
         async def test_example():
             conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='mysql', loop=loop)
+                                          db='mysql')
 
             # create default cursor
             cursor = await conn.cursor()
@@ -46,7 +45,7 @@ Cursor
             # close connection
             conn.close()
 
-        loop.run_until_complete(test_example())
+        asyncio.run(test_example())
 
 
     Use :meth:`Connection.cursor()` for getting cursor for connection.
@@ -289,12 +288,11 @@ Cursor
         import asyncio
         import aiomysql
 
-        loop = asyncio.get_event_loop()
 
         async def test_example():
             conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='mysql', loop=loop)
+                                          db='mysql')
 
             # create dict cursor
             cursor = await conn.cursor(aiomysql.DictCursor)
@@ -308,8 +306,10 @@ Cursor
             print(r)
             # {'age': 20, 'DOB': datetime.datetime(1990, 2, 6, 23, 4, 56),
             # 'name': 'bob'}
+            await cursor.close()
+            conn.close()
 
-        loop.run_until_complete(test_example())
+        asyncio.run(test_example())
 
     You can customize your dictionary, see example::
 
@@ -328,12 +328,11 @@ Cursor
         class AttrDictCursor(aiomysql.DictCursor):
             dict_type = AttrDict
 
-        loop = asyncio.get_event_loop()
 
         async def test_example():
             conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='mysql', loop=loop)
+                                          db='mysql')
 
             # create your dict cursor
             cursor = await conn.cursor(AttrDictCursor)
@@ -351,8 +350,10 @@ Cursor
             # 20
             print(r.foo)
             # None
+            await cursor.close()
+            conn.close()
 
-        loop.run_until_complete(test_example())
+        asyncio.run(test_example())
 
 
 .. class:: SSCursor

@@ -2,10 +2,10 @@ import asyncio
 import aiomysql
 
 
-async def test_example(loop):
+async def test_example():
     conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                   user='root', password='',
-                                  db='test_pymysql', loop=loop)
+                                  db='test_pymysql')
 
     async with conn.cursor() as cur:
         await cur.execute('DROP PROCEDURE IF EXISTS myinc;')
@@ -22,5 +22,4 @@ async def test_example(loop):
     conn.close()
 
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(test_example(loop))
+asyncio.run(test_example())
