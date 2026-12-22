@@ -19,9 +19,9 @@ async def create_table(engine):
                               val varchar(255))''')
 
 
-async def go(loop):
+async def go():
     engine = await create_engine(user='root', db='test_pymysql',
-                                 host='127.0.0.1', password='', loop=loop)
+                                 host='127.0.0.1', password='')
     await create_table(engine)
     async with engine.acquire() as conn:
         await conn.execute(tbl.insert().values(val='abc'))
@@ -36,5 +36,4 @@ async def go(loop):
     await engine.wait_closed()
 
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(go(loop))
+asyncio.run(go())

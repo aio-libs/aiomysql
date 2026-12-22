@@ -12,12 +12,11 @@ The basic usage is::
     import asyncio
     import aiomysql
 
-    loop = asyncio.get_event_loop()
 
     async def go():
         pool = await aiomysql.create_pool(host='127.0.0.1', port=3306,
                                           user='root', password='',
-                                          db='mysql', loop=loop, autocommit=False)
+                                          db='mysql', autocommit=False)
 
         async with pool.acquire() as conn:
             async with conn.cursor() as cur:
@@ -28,7 +27,7 @@ The basic usage is::
         pool.close()
         await pool.wait_closed()
 
-    loop.run_until_complete(go())
+    asyncio.run(go())
 
 
 .. function:: create_pool(minsize=1, maxsize=10, loop=None, **kwargs)

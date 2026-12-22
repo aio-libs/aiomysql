@@ -2,10 +2,10 @@ import asyncio
 import aiomysql
 
 
-async def test_example_executemany(loop):
+async def test_example_executemany():
     conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                        user='root', password='',
-                                       db='test_pymysql', loop=loop)
+                                       db='test_pymysql')
 
     cur = await conn.cursor()
     async with conn.cursor() as cur:
@@ -37,5 +37,4 @@ async def test_example_executemany(loop):
     conn.close()
 
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(test_example_executemany(loop))
+asyncio.run(test_example_executemany())

@@ -2,11 +2,10 @@ import asyncio
 import aiomysql
 
 
-async def test_example_transaction(loop):
+async def test_example_transaction():
     conn = await aiomysql.connect(host='127.0.0.1', port=3306,
                                   user='root', password='',
-                                  db='test_pymysql', autocommit=False,
-                                  loop=loop)
+                                  db='test_pymysql', autocommit=False)
 
     async with conn.cursor() as cursor:
         stmt_drop = "DROP TABLE IF EXISTS names"
@@ -53,5 +52,4 @@ async def test_example_transaction(loop):
         conn.close()
 
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(test_example_transaction(loop))
+asyncio.run(test_example_transaction())
