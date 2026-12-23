@@ -220,15 +220,13 @@ class Pool(asyncio.AbstractServer):
         self._used.remove(conn)
         if not conn.closed:
             in_trans = conn.get_transaction_status()
-            if in_trans:
-                conn.close()
-                return fut
-            if self._closing:
+            if in_trans or self._closing:
                 conn.close()
             else:
                 self._free.append(conn)
-            fut = self._loop.create_task(self._wakeup())
-        return fut
+        # Wake a waiter even if the connection was discarded. The pool now has
+        # room for a new one.
+        return self._loop.create_task(self._wakeup())
 
     def __enter__(self):
         raise RuntimeError(

@@ -557,3 +557,23 @@ async def test_pool_maxsize_unlimited_minsize_1(pool_creator, loop):
     async with pool.acquire() as conn:
         cur = await conn.cursor()
         await cur.execute('SELECT 1;')
+
+
+@pytest.mark.run_loop
+@pytest.mark.parametrize("reason", ["closed", "transaction"])
+async def test_release_discarded_connection_wakes_waiter(pool_creator, reason):
+    pool = await pool_creator(minsize=1, maxsize=1)
+    conn = await pool.acquire()
+    waiter = asyncio.ensure_future(pool.acquire())
+    await asyncio.sleep(0)
+    assert not waiter.done()
+
+    if reason == "closed":
+        conn.close()
+    else:
+        await conn.begin()
+    await pool.release(conn)
+
+    replacement = await asyncio.wait_for(waiter, 5)
+    assert replacement is not conn
+    await pool.release(replacement)
