@@ -9,7 +9,7 @@ aiomysql
     :target: https://badge.fury.io/py/aiomysql
     :alt: Latest Version
 .. image:: https://readthedocs.org/projects/aiomysql/badge/?version=latest
-    :target: https://aiomysql.readthedocs.io/
+    :target: https://aiomysql.aio-libs.org
     :alt: Documentation Status
 .. image:: https://badges.gitter.im/Join%20Chat.svg
     :target: https://gitter.im/aio-libs/Lobby
@@ -27,7 +27,7 @@ proper places)). `sqlalchemy` support ported from aiopg_.
 
 Documentation
 -------------
-https://aiomysql.readthedocs.io/
+https://aiomysql.aio-libs.org
 
 Basic Example
 -------------
@@ -100,7 +100,7 @@ for aiopg_ user.:
 Requirements
 ------------
 
-* Python_ 3.9+
+* Python_ 3.11+
 * PyMySQL_
 
 
