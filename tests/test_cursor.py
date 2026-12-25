@@ -1,4 +1,6 @@
 import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -431,3 +433,47 @@ async def test_max_execution_time(mysql_server, connection_creator):
         # connection should still be fine at this point
         await cur.execute("SELECT 1")
         assert (await cur.fetchone()) == (1,)
+
+
+def _make_offline_cursor():
+    """Build a Cursor backed by a minimal fake connection (no MySQL needed)."""
+    loop = asyncio.get_running_loop()
+    result = SimpleNamespace(
+        has_next=False,
+        affected_rows=1,
+        description=None,
+        insert_id=0,
+        rows=(),
+        warning_count=0,
+    )
+    conn = SimpleNamespace(
+        loop=loop,
+        encoding='utf8',
+        escape=lambda obj: obj,
+        _result=result,
+        query=AsyncMock(),
+    )
+    return Cursor(conn), conn
+
+
+@pytest.mark.parametrize('query', [
+    'insert abc(name) values(%s)',
+    'INSERT INTO bloup(foo, bar)VALUES(%s, %s)',
+    'REPLACE INTO t VALUES(%s)',
+    'insert into t (a) value(%(a)s) on duplicate key update a = values(a)',
+])
+def test_re_insert_values_no_space_after_values(query):
+    assert RE_INSERT_VALUES.match(query) is not None
+
+
+def test_re_insert_values_non_insert_query():
+    assert RE_INSERT_VALUES.match('UPDATE t SET a = VALUES(a)') is None
+
+
+@pytest.mark.run_loop
+async def test_executemany_without_space_after_values(loop):
+    cur, conn = _make_offline_cursor()
+    await cur.executemany('insert abc(name) values(%s)', [(1,), (2,), (3,)])
+
+    assert conn.query.await_count == 1
+    assert cur._last_executed == b'insert abc(name) values(1),(2),(3)'
