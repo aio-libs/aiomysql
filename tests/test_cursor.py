@@ -477,3 +477,49 @@ async def test_executemany_without_space_after_values(loop):
 
     assert conn.query.await_count == 1
     assert cur._last_executed == b'insert abc(name) values(1),(2),(3)'
+
+
+@pytest.mark.run_loop
+async def test_executemany_parameterized_upsert_falls_back_to_per_row(loop):
+    # Queries with %s placeholders after VALUES() must not enter the batch
+    # branch (the repeated tuple only binds the VALUES placeholders).
+    cur, conn = _make_offline_cursor()
+    query = 'INSERT INTO t(a) VALUES(%s) ON DUPLICATE KEY UPDATE a=%s'
+    await cur.executemany(query, [(1, 2), (3, 4)])
+
+    sent = [c.args[0] for c in conn.query.await_args_list]
+    assert sent == [
+        'INSERT INTO t(a) VALUES(1) ON DUPLICATE KEY UPDATE a=2',
+        'INSERT INTO t(a) VALUES(3) ON DUPLICATE KEY UPDATE a=4',
+    ]
+
+
+@pytest.mark.run_loop
+async def test_executemany_parameterized_upsert_named_args(loop):
+    cur, conn = _make_offline_cursor()
+    query = (
+        'insert into t (a) values(%(a)s) on duplicate key update a=%(b)s'
+    )
+    await cur.executemany(query, [{'a': 10, 'b': 20}, {'a': 30, 'b': 40}])
+
+    sent = [c.args[0] for c in conn.query.await_args_list]
+    assert sent == [
+        'insert into t (a) values(10) on duplicate key update a=20',
+        'insert into t (a) values(30) on duplicate key update a=40',
+    ]
+
+
+@pytest.mark.run_loop
+async def test_executemany_parameterless_upsert_still_batches(loop):
+    cur, conn = _make_offline_cursor()
+    query = (
+        'insert into t (a) values(%s) '
+        'on duplicate key update a = values(a)'
+    )
+    await cur.executemany(query, [(1,), (2,), (3,)])
+
+    assert conn.query.await_count == 1
+    assert cur._last_executed == (
+        b'insert into t (a) values(1),(2),(3) '
+        b'on duplicate key update a = values(a)'
+    )

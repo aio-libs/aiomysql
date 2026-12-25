@@ -274,19 +274,25 @@ class Cursor:
 
         m = RE_INSERT_VALUES.match(query)
         if m:
-            q_prefix = m.group(1) % ()
-            q_values = m.group(2).rstrip()
-            q_postfix = m.group(3) or ''
-            assert q_values[0] == '(' and q_values[-1] == ')'
-            return (await self._do_execute_many(
-                q_prefix, q_values, q_postfix, args, self.max_stmt_length,
-                self._get_db().encoding))
-        else:
-            rows = 0
-            for arg in args:
-                await self.execute(query, arg)
-                rows += self._rowcount
-            self._rowcount = rows
+            try:
+                q_prefix = m.group(1) % ()
+                q_values = m.group(2).rstrip()
+                q_postfix = (m.group(3) or '') % ()
+            except (TypeError, ValueError):
+                # Parameters in the prefix or postfix (e.g. ON DUPLICATE KEY
+                # UPDATE col=%s) are per-row, so don't batch the statement.
+                pass
+            else:
+                assert q_values[0] == '(' and q_values[-1] == ')'
+                return (await self._do_execute_many(
+                    q_prefix, q_values, q_postfix, args, self.max_stmt_length,
+                    self._get_db().encoding))
+
+        rows = 0
+        for arg in args:
+            await self.execute(query, arg)
+            rows += self._rowcount
+        self._rowcount = rows
         return self._rowcount
 
     async def _do_execute_many(self, prefix, values, postfix, args,
