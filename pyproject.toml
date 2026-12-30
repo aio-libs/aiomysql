@@ -69,3 +69,6 @@ docs = [
     "sphinx==9.0.4",
     "sphinx-copybutton==0.5.2",
 ]
+
+[tool.uv]
+environments = ["python_full_version >= '3.11.5'"]

@@ -143,7 +143,10 @@ Documentation
 We encourage documentation improvements.
 
 The documentation dependencies are declared in the ``docs`` dependency
-group in ``pyproject.toml`` and managed by ``uv``.
+group in ``pyproject.toml`` and managed by ``uv`` (requires Python >= 3.11.5;
+see the
+`uv installation guide <https://docs.astral.sh/uv/getting-started/installation/>`_
+if ``uv`` is not already installed).
 
 Please before making a Pull Request about documentation changes run:
 
